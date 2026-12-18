@@ -1,6 +1,7 @@
 package org.example;
 
 
+import java.util.Random;
 import java.util.Scanner;
 
 public class Main {
@@ -10,6 +11,7 @@ public class Main {
         System.out.println("==================");
 
         Scanner scan = new Scanner(System.in);
+        Random random = new Random();
 
         System.out.print("Digite o nome do seu personagem: ");
         String nome = scan.nextLine();
@@ -23,14 +25,15 @@ public class Main {
         int inimigos = 5;
 
         while (inimigos > 0) {
+            int dano = random.nextInt(5) + 1;
             xp += 10;
-            vida -= 5;
+            vida -= dano;
             inimigos--;
 
             if (inimigos > 0) {
-                System.out.println("Você derrotou um inimigo! Restam " + inimigos + ".");
+                System.out.println("Você derrotou um inimigo! Restam " + inimigos + ". Dano do inimigo: " + dano + ".");
             } else {
-                System.out.println("Você derrotou o último inimigo!");
+                System.out.println("Você derrotou o último inimigo! Dano do inimigo: " + dano + ".");
             }
         }
 
