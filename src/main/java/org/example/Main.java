@@ -10,35 +10,35 @@ public class Main {
         System.out.println("BULLET HEAVEN JAVA");
         System.out.println("==================");
 
-        Scanner scan = new Scanner(System.in);
+        Scanner scanner = new Scanner(System.in);
         Random random = new Random();
 
         System.out.print("Digite o nome do seu personagem: ");
-        String nome = scan.nextLine();
-        int vida = 100;
-        int nivel = 1;
+        String name = scanner.nextLine();
+        int health = 100;
+        int level = 1;
         int xp = 0;
-        int armadura = 0;
-        int xpPorInimigo = 10;
+        int armor = 0;
+        int xpPerEnemy = 10;
 
-        mostrarFicha(nome, vida, nivel, xp, armadura, xpPorInimigo);
+        showStats(name, health, level, xp, armor, xpPerEnemy);
 
-        int inimigos = 1;
-        int onda = 1;
+        int enemies = 1;
+        int wave = 1;
 
-        while (vida > 0) {
-            System.out.println("ONDA " + onda + " COMEÇOU!");
+        while (health > 0) {
+            System.out.println("ONDA " + wave + " COMEÇOU!");
             int bonus = random.nextInt(0, 3);
-            inimigos = onda * 3 + bonus;
+            enemies = wave * 3 + bonus;
 
-            while (inimigos > 0 && vida > 0) {
-                int dano = random.nextInt(5) + 1;
-                xp += xpPorInimigo;
-                inimigos--;
+            while (enemies > 0 && health > 0) {
+                int damage = random.nextInt(5) + 1;
+                xp += xpPerEnemy;
+                enemies--;
 
-                if (xp >= nivel * 50) {
-                    nivel++;
-                    System.out.println("LEVEL UP! Você chegou ao nível " + nivel);
+                if (xp >= level * 50) {
+                    level++;
+                    System.out.println("LEVEL UP! Você chegou ao nível " + level);
                     xp = 0;
 
                     while (true) {
@@ -46,16 +46,16 @@ public class Main {
                         System.out.println("1 - Cura: recupera 30 de vida");
                         System.out.println("2 - Armadura: +1 de armadura");
                         System.out.println("3 - Sabedoria: +5 de XP por inimigo");
-                        String escolha = scan.nextLine();
+                        String choice = scanner.nextLine();
 
-                        if (escolha.equals("1")) {
-                            vida += 30;
+                        if (choice.equals("1")) {
+                            health += 30;
                             break;
-                        } else if (escolha.equals("2")) {
-                            armadura += 1;
+                        } else if (choice.equals("2")) {
+                            armor += 1;
                             break;
-                        } else if (escolha.equals("3")) {
-                            xpPorInimigo += 5;
+                        } else if (choice.equals("3")) {
+                            xpPerEnemy += 5;
                             break;
                         } else {
                             System.out.println("Você não escolheu um número certo.");
@@ -63,37 +63,37 @@ public class Main {
                     }
                 }
 
-                if (armadura >= dano) {
-                    vida -= 1;
+                if (armor >= damage) {
+                    health -= 1;
                 } else {
-                    vida -= dano - armadura;
+                    health -= damage - armor;
                 }
             }
 
-            if (vida > 0) {
-                System.out.println("ONDA " + onda + " CONCLUÍDA!");
+            if (health > 0) {
+                System.out.println("ONDA " + wave + " CONCLUÍDA!");
                 System.out.println("Pressione Enter para a próxima onda");
-                scan.nextLine();
-                onda++;
+                scanner.nextLine();
+                wave++;
             } else {
                 System.out.println("GAME OVER!");
-                System.out.println("Você sobreviveu a " + (onda - 1) + " ondas.");
-                vida = 0;
+                System.out.println("Você sobreviveu a " + (wave - 1) + " ondas.");
+                health = 0;
             }
         }
 
-        mostrarFicha(nome, vida, nivel, xp, armadura, xpPorInimigo);
+        showStats(name, health, level, xp, armor, xpPerEnemy);
     }
 
-    public static void mostrarFicha(String nome, int vida, int nivel, int xp, int armadura, int xpPorInimigo) {
+    public static void showStats(String name, int health, int level, int xp, int armor, int xpPerEnemy) {
         System.out.println("==========");
         System.out.println("Ficha: ");
-        System.out.println("Nome: " + nome);
-        System.out.println("Vida: " + vida);
-        System.out.println("Nível: " + nivel);
+        System.out.println("Nome: " + name);
+        System.out.println("Vida: " + health);
+        System.out.println("Nível: " + level);
         System.out.println("XP: " + xp);
-        System.out.println("Armadura: " + armadura);
-        System.out.println("XP por inimigo: " + xpPorInimigo);
+        System.out.println("Armadura: " + armor);
+        System.out.println("XP por inimigo: " + xpPerEnemy);
         System.out.println("==========");
     }
 }
