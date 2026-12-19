@@ -24,9 +24,11 @@ public class Main {
         int inimigos = 1;
         int onda = 1;
 
+
         while (vida > 0) {
             System.out.println("ONDA " + onda + " COMEÇOU!");
-            inimigos = onda * 3;
+            int bonus = random.nextInt(0 , 3);
+            inimigos = onda * 3 + bonus;
 
             while (inimigos > 0 && vida > 0) {
                  int dano = random.nextInt(5) + 1;
@@ -36,6 +38,8 @@ public class Main {
             }
             if (vida > 0) {
                 System.out.println("ONDA " + onda + " CONCLUÍDA!");
+                System.out.println("Pressione Enter para a próxima onda");
+                scan.nextLine();
                 onda++;
             } else {
                 System.out.println("GAME OVER!");
