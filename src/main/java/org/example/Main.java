@@ -18,8 +18,10 @@ public class Main {
         int vida = 100;
         int nivel = 1;
         int xp = 0;
+        int armadura = 0;
+        int xpPorInimigo = 10;
 
-        mostrarFicha(nome, vida, nivel, xp);
+        mostrarFicha(nome, vida, nivel, xp, armadura, xpPorInimigo);
 
         int inimigos = 1;
         int onda = 1;
@@ -32,9 +34,16 @@ public class Main {
 
             while (inimigos > 0 && vida > 0) {
                  int dano = random.nextInt(5) + 1;
-                 vida -= dano;
-                 xp += 10;
+                 xp += xpPorInimigo;
                  inimigos--;
+
+                 if (armadura >= dano) {
+                     vida -= 1;
+                 } else {
+                     vida -= dano - armadura;
+                 }
+
+
             }
             if (vida > 0) {
                 System.out.println("ONDA " + onda + " CONCLUÍDA!");
@@ -48,16 +57,18 @@ public class Main {
             }
         }
 
-        mostrarFicha(nome, vida, nivel, xp);
+        mostrarFicha(nome, vida, nivel, xp, armadura, xpPorInimigo);
     }
 
-    public static void mostrarFicha(String nome, int vida, int nivel, int xp) {
+    public static void mostrarFicha(String nome, int vida, int nivel, int xp, int armadura, int xpPorInimigo) {
         System.out.println("==========");
         System.out.println("Ficha: ");
         System.out.println("Nome: " + nome);
         System.out.println("Vida: " + vida);
         System.out.println("Nível: " + nivel);
         System.out.println("XP: " + xp);
+        System.out.println("Armadura: " + armadura);
+        System.out.println("XP por inimigo: " + xpPorInimigo);
         System.out.println("==========");
     }
 }
