@@ -21,23 +21,28 @@ public class Main {
 
         mostrarFicha(nome, vida, nivel, xp);
 
-        System.out.println("ONDA 1 COMEÇOU!");
-        int inimigos = 5;
+        int inimigos = 1;
+        int onda = 1;
 
-        while (inimigos > 0) {
-            int dano = random.nextInt(5) + 1;
-            xp += 10;
-            vida -= dano;
-            inimigos--;
+        while (vida > 0) {
+            System.out.println("ONDA " + onda + " COMEÇOU!");
+            inimigos = onda * 3;
 
-            if (inimigos > 0) {
-                System.out.println("Você derrotou um inimigo! Restam " + inimigos + ". Dano do inimigo: " + dano + ".");
+            while (inimigos > 0 && vida > 0) {
+                 int dano = random.nextInt(5) + 1;
+                 vida -= dano;
+                 xp += 10;
+                 inimigos--;
+            }
+            if (vida > 0) {
+                System.out.println("ONDA " + onda + " CONCLUÍDA!");
+                onda++;
             } else {
-                System.out.println("Você derrotou o último inimigo! Dano do inimigo: " + dano + ".");
+                System.out.println("GAME OVER!");
+                System.out.println("Você sobreviveu a " + (onda - 1) + " ondas.");
+                vida = 0;
             }
         }
-
-        System.out.println("ONDA 1 CONCLUÍDA!");
 
         mostrarFicha(nome, vida, nivel, xp);
     }
