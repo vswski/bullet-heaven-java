@@ -26,25 +26,50 @@ public class Main {
         int inimigos = 1;
         int onda = 1;
 
-
         while (vida > 0) {
             System.out.println("ONDA " + onda + " COMEÇOU!");
-            int bonus = random.nextInt(0 , 3);
+            int bonus = random.nextInt(0, 3);
             inimigos = onda * 3 + bonus;
 
             while (inimigos > 0 && vida > 0) {
-                 int dano = random.nextInt(5) + 1;
-                 xp += xpPorInimigo;
-                 inimigos--;
+                int dano = random.nextInt(5) + 1;
+                xp += xpPorInimigo;
+                inimigos--;
 
-                 if (armadura >= dano) {
-                     vida -= 1;
-                 } else {
-                     vida -= dano - armadura;
-                 }
+                if (xp >= nivel * 50) {
+                    nivel++;
+                    System.out.println("LEVEL UP! Você chegou ao nível " + nivel);
+                    xp = 0;
 
+                    while (true) {
+                        System.out.println("Escolha um upgrade:");
+                        System.out.println("1 - Cura: recupera 30 de vida");
+                        System.out.println("2 - Armadura: +1 de armadura");
+                        System.out.println("3 - Sabedoria: +5 de XP por inimigo");
+                        String escolha = scan.nextLine();
 
+                        if (escolha.equals("1")) {
+                            vida += 30;
+                            break;
+                        } else if (escolha.equals("2")) {
+                            armadura += 1;
+                            break;
+                        } else if (escolha.equals("3")) {
+                            xpPorInimigo += 5;
+                            break;
+                        } else {
+                            System.out.println("Você não escolheu um número certo.");
+                        }
+                    }
+                }
+
+                if (armadura >= dano) {
+                    vida -= 1;
+                } else {
+                    vida -= dano - armadura;
+                }
             }
+
             if (vida > 0) {
                 System.out.println("ONDA " + onda + " CONCLUÍDA!");
                 System.out.println("Pressione Enter para a próxima onda");
