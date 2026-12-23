@@ -1,6 +1,7 @@
 package org.example;
 
 
+import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
 
@@ -10,6 +11,7 @@ public class Main {
         System.out.println("BULLET HEAVEN JAVA");
         System.out.println("==================");
 
+        ArrayList<String> upgrades = new ArrayList<>();
         Scanner scanner = new Scanner(System.in);
         Random random = new Random();
 
@@ -20,6 +22,7 @@ public class Main {
         int xp = 0;
         int armor = 0;
         int xpPerEnemy = 10;
+
 
         showStats(name, health, level, xp, armor, xpPerEnemy);
 
@@ -50,12 +53,15 @@ public class Main {
 
                         if (choice.equals("1")) {
                             health += 30;
+                            upgrades.add("Cura");
                             break;
                         } else if (choice.equals("2")) {
                             armor += 1;
+                            upgrades.add("Armadura");
                             break;
                         } else if (choice.equals("3")) {
                             xpPerEnemy += 5;
+                            upgrades.add("Sabedoria");
                             break;
                         } else {
                             System.out.println("Você não escolheu um número certo.");
@@ -83,6 +89,7 @@ public class Main {
         }
 
         showStats(name, health, level, xp, armor, xpPerEnemy);
+        showUpgrades(upgrades);
     }
 
     public static void showStats(String name, int health, int level, int xp, int armor, int xpPerEnemy) {
@@ -94,6 +101,17 @@ public class Main {
         System.out.println("XP: " + xp);
         System.out.println("Armadura: " + armor);
         System.out.println("XP por inimigo: " + xpPerEnemy);
+
+
         System.out.println("==========");
+    }
+
+    public static void showUpgrades(ArrayList<String> upgrades) {
+
+        System.out.println("Upgrades escolhidos: (" + upgrades.size() + ")" );
+
+        for (String upgrade : upgrades) {
+            System.out.println("- " + upgrade);
+        }
     }
 }
